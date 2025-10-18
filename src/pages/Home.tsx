@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Star, Wifi, Dumbbell, UtensilsCrossed, Waves } from 'lucide-react';
 import { rooms } from '@/data/rooms';
+
+// ✅ Correct way: import all assets directly from /src/assets
 import heroLobby from '@/assets/hero-lobby.jpg';
 import poolImg from '@/assets/pool.jpg';
 import gymImg from '@/assets/gym.jpg';
@@ -47,9 +49,9 @@ const Home = () => {
             alt="Luxury Hotel Lobby"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-hero" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
         </div>
-        
+
         <div className="relative z-10 text-center text-white px-4 space-y-6 animate-fade-in">
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">
             Your Perfect Stay Awaits
@@ -84,10 +86,12 @@ const Home = () => {
                 style={{ animationDelay: `${index * 150}ms` }}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
+                  {/* ✅ FIX: use imported image path instead of /src */}
                   <img
-                    src={`/src/assets/${room.image}`}
+                    src={room.image}
                     alt={room.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
                   />
                 </div>
                 <CardContent className="p-6">
@@ -142,8 +146,9 @@ const Home = () => {
                       src={amenity.image}
                       alt={amenity.name}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent flex items-end p-6">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
                       <div className="flex items-center gap-3 text-white">
                         <Icon className="h-6 w-6 text-accent" />
                         <h3 className="text-lg font-semibold">{amenity.name}</h3>
